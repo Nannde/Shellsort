@@ -1,0 +1,5 @@
+#include <bits/stdc++.h>
+using namespace std;int M; vector<int> qs; mt19937 rng(7);
+vector<int> prof(const vector<int>&w){vector<int>a(M);for(int e=1;e<=M;e++){int z=e,s=0;for(int q:w){int r=(q-1)/2,d=(z+r)/q; s+=abs(d); z=abs(z-q*d);}a[e-1]=s;}return a;}
+int score(const vector<int>&w){auto a=prof(w);return *max_element(a.begin(),a.end());}
+int main(){for(int MM:{41,122}){M=MM;qs.clear();for(int q=3;q<2*M;q+=2)qs.push_back(q);vector<int>best={1};int bs=score(best);for(int restart=0;restart<10000;restart++){vector<int>w={1};for(int q:qs)if((rng()%1000)<(M==41?60:15))w.push_back(q);sort(w.begin(),w.end(),greater<>());int s=score(w);for(int it=0;it<200;it++){int idx=rng()%qs.size(),q=qs[idx];auto nw=w;auto p=find(nw.begin(),nw.end(),q);if(p==nw.end())nw.push_back(q);else nw.erase(p);sort(nw.begin(),nw.end(),greater<>());int ns=score(nw);if(ns<=s||((rng()%10000)<20)){w=nw;s=ns;}}if(s<bs){bs=s;best=w;cerr<<"M"<<M<<" best "<<bs<<" w";for(int q:best)cerr<<","<<q;cerr<<"\n";} }auto a=prof(best);cout<<"M "<<M<<" score "<<bs<<" arg";for(int i=0;i<M;i++)if(a[i]==bs)cout<<","<<i+1;cout<<"\n";}}
